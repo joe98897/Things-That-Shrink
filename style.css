@@ -1,0 +1,88 @@
+:root{
+  --paper:#f5f6fa;--card:#ffffff;--ink:#0f172a;--mut:#64748b;--rule:#e2e8f0;--blue:#4f46e5;--red:#e11d48;--soft:#eef2ff;--bar:rgba(245,246,250,.85);
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.06);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b1020;--card:#131a2e;--ink:#e8ecf6;--mut:#94a3b8;--rule:#243049;--blue:#8b93ff;--red:#fb7185;--soft:#1a2340;--bar:rgba(11,16,32,.85);--shadow:0 1px 2px rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{--paper:#0b1020;--card:#131a2e;--ink:#e8ecf6;--mut:#94a3b8;--rule:#243049;--blue:#8b93ff;--red:#fb7185;--soft:#1a2340;--bar:rgba(11,16,32,.85);--shadow:0 1px 2px rgba(0,0,0,.3)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:400 1rem/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(55rem 28rem at 85% -8%,rgba(79,70,229,.16),transparent 60%),radial-gradient(40rem 22rem at -5% 0%,rgba(225,29,72,.08),transparent 60%)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem 4rem;counter-reset:s}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+p{margin:.5rem 0}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.8rem 0;margin:0 -1.25rem;padding-left:1.25rem;padding-right:1.25rem;background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.95rem}
+.logo{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--blue),var(--red))}
+.hero{padding:3.5rem 0 1rem}
+.eyebrow{color:var(--blue);font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .8rem}
+h1{font-size:clamp(2.4rem,6.5vw,4.2rem);line-height:1.05;font-weight:700;letter-spacing:-.04em}
+.sub{color:var(--mut);font-size:1.15rem;max-width:40rem;margin:1rem 0 1.5rem}
+.pre{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{font:inherit;font-weight:500;font-size:.9rem;line-height:1.4;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:.45rem 1.05rem;cursor:pointer;transition:transform .15s,border-color .15s,background .15s,box-shadow .15s}
+.btn:hover{border-color:var(--blue);transform:translateY(-1px);box-shadow:0 4px 14px rgba(79,70,229,.18)}
+.btn:active{transform:none}
+.btn.on,.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--card)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:1.5rem;margin:1.5rem 0;box-shadow:var(--shadow);counter-increment:s}
+.card h2{font-size:1.35rem;font-weight:600;margin-bottom:.6rem;display:flex;align-items:baseline;gap:.7rem}
+.card h2::before{content:counter(s,decimal-leading-zero);font-size:.8rem;font-weight:600;color:var(--blue);background:var(--soft);padding:.15rem .5rem;border-radius:6px}
+.gwrap{display:grid;grid-template-columns:minmax(0,1fr) 16.5rem;gap:1.25rem;align-items:start;margin-top:.8rem}
+.plot{border:1px solid var(--rule);background:var(--card);border-radius:14px;padding:.4rem}
+.plot svg{display:block;width:100%;height:auto}
+.curve.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s ease-out forwards}
+.pt{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.pt:hover{transform:scale(1.5)}
+.fade{animation:fade .4s both}
+.ring{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 4;animation:spin 8s linear infinite;transform-box:fill-box;transform-origin:center}
+.read{min-height:1.65rem;color:var(--mut);font-size:.9rem;margin-top:.4rem}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}
+.row label{display:flex;gap:.5rem;align-items:center;color:var(--mut);font-size:.9rem}
+.row input[type=range]{flex:1;min-width:6rem}
+input[type=range]{accent-color:var(--blue);width:100%;height:1.5rem;margin:0 0 .6rem}
+.meter{display:flex;gap:1rem;align-items:center;margin-top:.8rem;padding:.8rem 1rem;background:var(--soft);border-radius:14px}
+.bar{flex:1;height:10px;background:var(--rule);border-radius:999px;overflow:hidden}
+#mfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--red));border-radius:999px;transition:width .5s}
+.meter b{display:block;font-size:1.35rem;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.meter small{display:block;color:var(--mut);text-align:right;line-height:1.2}
+.ctrl{border:1px solid var(--rule);border-radius:14px;padding:1rem 1.1rem .8rem;background:var(--paper)}
+.ct{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:1rem;font-weight:600}
+.ctrl label.s{display:flex;justify-content:space-between;font-size:.9rem;font-weight:500;margin-bottom:.1rem}
+.ctrl output{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+.ctrl .chk{display:flex;gap:.55rem;align-items:center;font-size:.9rem;margin:.3rem 0}
+.ctrl .chk input{accent-color:var(--blue);width:1.05rem;height:1.05rem;margin:0}
+.ctrl .btn{margin-top:.8rem;width:100%}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin-top:1.2rem}
+.chip{border:1px solid var(--rule);border-radius:14px;padding:.8rem 1rem;background:var(--paper)}
+.chip b{display:block;font-size:1.5rem;line-height:1.2;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.chip span{display:block;font-size:.85rem;color:var(--mut)}
+.note{font-size:.85rem;color:var(--mut);margin-top:1rem}
+.fn{font:600 clamp(1.5rem,4vw,2.2rem)/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;text-align:center;margin:.8rem 0;background:var(--soft);color:var(--blue);border-radius:14px;padding:1rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:.4rem}
+th,td{padding:.6rem .8rem;text-align:right;border-bottom:1px solid var(--rule)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+select,input.q{font:inherit;font-size:.95rem;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:.4rem .7rem}
+input.q{min-width:11rem}
+.work{padding-left:1.3rem;margin:.8rem 0}
+.work li{margin:.9rem 0;padding-left:.3rem}
+.work li::marker{color:var(--blue);font-weight:600}
+.work .m{display:block;margin-top:.4rem;padding:.55rem .9rem;background:var(--soft);color:var(--blue);border-radius:10px;font:500 .95rem ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:auto}
+.answer,.msg{border-left:3px solid var(--blue);padding:.6rem 1rem;margin-top:.8rem;background:var(--soft);border-radius:0 10px 10px 0}
+.answer:empty{display:none}
+.msg:empty{display:none}
+.score{margin-left:auto;font-weight:600;color:var(--blue)}
+.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.js .rv{opacity:0;transform:translateY(20px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .6s,transform .6s}
+.conf{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:9;animation:boom 1.4s ease-out forwards}
+a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes boom{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media(max-width:760px){.gwrap{grid-template-columns:1fr}.hero{padding-top:2.2rem}.card{padding:1.1rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1!important;transform:none!important}.curve.draw{stroke-dasharray:none!important;stroke-dashoffset:0!important}}

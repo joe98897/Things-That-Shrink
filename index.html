@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Things That Shrink: Exponential Decay Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand"><span class="logo" aria-hidden="true"></span>Exponential Decay</div><button class="btn" id="tg" type="button">Theme</button></header>
+  <div class="hero">
+    <p class="eyebrow">Grade 9 Math · Quarter 2 Project</p>
+    <h1>Things That Shrink</h1>
+    <p class="sub">See how exponential decay works. Change the numbers, watch the graph move, and compare any two points with the quotient rule.</p>
+    <div class="pre" id="pre" role="group" aria-label="Choose a scenario"></div>
+  </div>
+
+  <section class="card rv"><h2>What we picked</h2><p id="scenario"></p></section>
+
+  <section class="card rv"><h2>Graph</h2>
+    <p>Move the sliders, press play, or tap a dot.</p>
+    <div class="gwrap">
+      <div>
+        <div class="plot"><svg id="svg" viewBox="0 0 640 420" role="img" aria-label="Graph of the decay"></svg></div>
+        <div class="read" id="read" aria-live="polite"></div>
+        <div class="row"><button class="btn pri" id="play" type="button">▶ Play</button><button class="btn" id="replay" type="button">↻ Redraw</button>
+          <input type="range" id="sc" min="0" max="6" step="1" value="0" aria-label="Scrub through time"></div>
+        <div class="meter"><div class="bar"><div id="mfill"></div></div><div><b id="big"></b><small id="mlabel"></small></div></div>
+      </div>
+      <div class="ctrl">
+        <h3 class="ct">Controls</h3>
+        <label class="s" for="sa">Starting value <output id="oa"></output></label><input type="range" id="sa" min="100" max="50000" step="100" value="20000">
+        <label class="s" for="sb">Decay factor <output id="ob"></output></label><input type="range" id="sb" min="0.5" max="0.95" step="0.01" value="0.8">
+        <label class="s" for="sn">Time interval <output id="on"></output></label><input type="range" id="sn" min="3" max="12" step="1" value="6">
+        <label class="chk"><input type="checkbox" id="g1" checked> Show grid</label>
+        <label class="chk"><input type="checkbox" id="g2"> Label every dot</label>
+        <button class="btn" id="reset" type="button">Reset</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="note">Red line = decay curve. Blue dots = data points. Dashed ring = the year you are on.</p>
+  </section>
+
+  <section class="card rv"><h2>Our data</h2>
+    <div class="scroll"><table id="tbl"><thead><tr><th id="th1"></th><th id="th2"></th><th>How we got it</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card rv"><h2>Our function</h2>
+    <div class="fn" id="fn"></div><p id="fnText"></p>
+  </section>
+
+  <section class="card rv"><h2>Comparing two times</h2>
+    <p>The quotient rule: <b>a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m − n</sup></b>. Pick two points.</p>
+    <div class="row"><label>Later <select id="m"></select></label><label>Earlier <select id="n"></select></label></div>
+    <ol class="work" id="work"></ol><div class="answer" id="answer"></div>
+  </section>
+
+  <section class="card rv"><h2>Can you guess it?</h2>
+    <p id="qtext"></p>
+    <div class="row"><input class="q" id="qin" inputmode="decimal" placeholder="your answer" aria-label="Your answer">
+      <button class="btn" id="qcheck" type="button">Check</button><button class="btn" id="qshow" type="button">Show answer</button><button class="btn" id="qnext" type="button">New question</button><span id="qscore" class="score">Score: 0</span></div>
+    <div class="msg" id="qmsg" aria-live="polite"></div>
+  </section>
+
+  <section class="card rv"><h2>What we learned</h2><p id="learn1"></p><p id="learn2"></p></section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
